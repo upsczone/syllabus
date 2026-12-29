@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
 import { NAV_GROUPS, NavMainGroup } from '../data/navConfig';
 import { UPSCZONE_URL } from '../data/syllabusData';
+import { SearchModal } from './SearchModal';
 
 const LOGO_URL = '/assets/aistudio/Picsart_26-12-04_19-46-04-285_0acdcea3.jpg';
 
@@ -20,11 +21,19 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     'upsc' | 'state-psc' | 'other' | null
   >('upsc');
   const [mobileExpandedSub, setMobileExpandedSub] = useState<string | null>('cse');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setOpenDesktopGroup(null);
+        setMobileOpen(false);
+        setSearchOpen((prev) => !prev);
+        return;
+      }
       if (e.key === 'Escape') {
         setOpenDesktopGroup(null);
         setMobileOpen(false);
@@ -229,8 +238,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </a>
         </nav>
 
-        {/* Zone 3: Primary CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Search Icon + Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            aria-label="Search syllabus"
+            title="Search syllabus (Ctrl+K)"
+            onClick={() => {
+              setOpenDesktopGroup(null);
+              setMobileOpen(false);
+              setSearchOpen(true);
+            }}
+            className="p-2 rounded-lg text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+          >
+            <Search className="w-4.5 h-4.5" aria-hidden="true" />
+          </button>
+
           <a
             href={UPSCZONE_URL}
             target="_blank"
@@ -342,6 +365,12 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </div>
         </div>
       )}
+
+      <SearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={onNavigate}
+      />
     </header>
   );
 }
