@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import {
   LanguageMode,
   OFFICIAL_PDF_URL,
+  SITE_URL,
   UPSCZONE_URL,
   ZONE_RESOURCES,
 } from './data/syllabusData';
-import { NAV_GROUPS } from './data/navConfig';
+import { NAV_GROUPS, NavMainGroup, NavSubItem } from './data/navConfig';
 import { ALL_EXAM_PAGES } from './data/allExamsData';
 import { Navbar } from './components/Navbar';
 import { PrelimsPage } from './components/PrelimsPage';
@@ -13,6 +14,29 @@ import { MainsPage } from './components/MainsPage';
 import { GenericExamPage } from './components/GenericExamPage';
 
 const LOGO_URL = '/assets/aistudio/Picsart_26-12-04_19-46-04-285_0acdcea3.jpg';
+
+const EXAM_TYPE_PATHS: Record<string, 'upsc' | 'state-psc' | 'other'> = {
+  '/upsc': 'upsc',
+  '/state-psc': 'state-psc',
+  '/ssc-bank-up': 'other',
+};
+
+const EXAM_NAME_PATHS: Record<string, { groupId: 'upsc' | 'state-psc' | 'other'; subId: string }> = {
+  '/upsc/cse': { groupId: 'upsc', subId: 'cse' },
+  '/upsc/epfo': { groupId: 'upsc', subId: 'epfo' },
+  '/upsc/cds': { groupId: 'upsc', subId: 'cds' },
+  '/upsc/nda': { groupId: 'upsc', subId: 'nda' },
+  '/state-psc/uppsc': { groupId: 'state-psc', subId: 'uppsc' },
+  '/state-psc/ukpsc': { groupId: 'state-psc', subId: 'ukpsc' },
+  '/state-psc/mppsc': { groupId: 'state-psc', subId: 'mppsc' },
+  '/state-psc/bpsc': { groupId: 'state-psc', subId: 'bpsc' },
+  '/state-psc/ras': { groupId: 'state-psc', subId: 'ras' },
+  '/ssc/cgl': { groupId: 'other', subId: 'ssc-cgl' },
+  '/ssc/chsl': { groupId: 'other', subId: 'ssc-chsl' },
+  '/bank': { groupId: 'other', subId: 'bank' },
+  '/up/pet': { groupId: 'other', subId: 'up-pet' },
+  '/up/upsi': { groupId: 'other', subId: 'upsi' },
+};
 
 const HOME_SEO = {
   title: 'Syllabus by UPSC ZONE AI – UPSC, State PSC, SSC & Bank',
@@ -43,10 +67,49 @@ function normalizePath(raw: string): string {
   return cleaned || '/';
 }
 
+function getGroupPath(groupId: 'upsc' | 'state-psc' | 'other'): string {
+  if (groupId === 'upsc') return '/upsc';
+  if (groupId === 'state-psc') return '/state-psc';
+  return '/ssc-bank-up';
+}
+
+function getExamHubPath(subId: string): string {
+  const entry = Object.entries(EXAM_NAME_PATHS).find(([, val]) => val.subId === subId);
+  return entry ? entry[0] : '/';
+}
+
 function getSeoForPath(path: string): { title: string; description: string } {
   if (path === '/upsc/cse/prelims' || path === '/prelims') return CSE_PRELIMS_SEO;
   if (path === '/upsc/cse/mains' || path === '/mains') return CSE_MAINS_SEO;
   if (path === '/resources') return RESOURCES_SEO;
+
+  const groupId = EXAM_TYPE_PATHS[path];
+  if (groupId) {
+    const group = NAV_GROUPS.find((g) => g.id === groupId);
+    if (group) {
+      return {
+        title: `${group.label} Syllabus Directory | Syllabus by UPSC ZONE AI`,
+        description: `Browse complete Hindi and English syllabi for all ${group.label} exams: ${group.items
+          .map((i) => i.label)
+          .join(', ')}.`,
+      };
+    }
+  }
+
+  const examRef = EXAM_NAME_PATHS[path];
+  if (examRef) {
+    const group = NAV_GROUPS.find((g) => g.id === examRef.groupId);
+    const sub = group?.items.find((i) => i.id === examRef.subId);
+    if (group && sub) {
+      return {
+        title: `${sub.label} Syllabus (${sub.fullName}) | UPSC ZONE AI`,
+        description: `Official Hindi and English syllabus for ${sub.label} (${sub.fullName}): ${sub.children
+          .map((c) => c.label)
+          .join(' & ')}.`,
+      };
+    }
+  }
+
   const examData = ALL_EXAM_PAGES[path];
   if (examData) {
     return { title: examData.seoTitle, description: examData.seoDescription };
@@ -63,7 +126,7 @@ function applySeoMeta(path: string) {
     if (el) el.setAttribute(attr, value);
   };
 
-  const canonicalUrl = `${window.location.origin}${path}`;
+  const canonicalUrl = `${SITE_URL}${path === '/' ? '/' : path}`;
   setMeta('meta[name="description"]', 'content', seo.description);
   setMeta('meta[property="og:title"]', 'content', seo.title);
   setMeta('meta[property="og:description"]', 'content', seo.description);
@@ -114,7 +177,25 @@ export default function App() {
   const isCseMains = currentPath === '/upsc/cse/mains' || currentPath === '/mains';
   const isResources = currentPath === '/resources';
   const genericExam = ALL_EXAM_PAGES[currentPath];
-  const isHome = !isCsePrelims && !isCseMains && !isResources && !genericExam;
+  const activeTypeGroupId = EXAM_TYPE_PATHS[currentPath];
+  const activeTypeGroup: NavMainGroup | undefined = activeTypeGroupId
+    ? NAV_GROUPS.find((g) => g.id === activeTypeGroupId)
+    : undefined;
+
+  const activeExamRef = EXAM_NAME_PATHS[currentPath];
+  const activeExamParentGroup: NavMainGroup | undefined = activeExamRef
+    ? NAV_GROUPS.find((g) => g.id === activeExamRef.groupId)
+    : undefined;
+  const activeExamHub: NavSubItem | undefined =
+    activeExamParentGroup?.items.find((i) => i.id === activeExamRef?.subId);
+
+  const isHome =
+    !isCsePrelims &&
+    !isCseMains &&
+    !isResources &&
+    !genericExam &&
+    !activeTypeGroup &&
+    !activeExamHub;
 
   const visibleGroups =
     homeCategory === 'all'
@@ -233,7 +314,15 @@ export default function App() {
               {visibleGroups.map((group) => (
                 <div key={group.id} className="space-y-5">
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-lg font-bold text-navy-900">{group.label}</h3>
+                    <h3 className="text-lg font-bold text-navy-900">
+                      <a
+                        href={getGroupPath(group.id)}
+                        onClick={(e) => handleAnchor(e, getGroupPath(group.id))}
+                        className="hover:underline underline-offset-4"
+                      >
+                        {group.label}
+                      </a>
+                    </h3>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {group.items.length} exams
                     </span>
@@ -242,6 +331,7 @@ export default function App() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {group.items.map((exam) => {
                       const primaryChild = exam.children[0];
+                      const examHubPath = getExamHubPath(exam.id);
                       return (
                         <article
                           key={exam.id}
@@ -249,14 +339,25 @@ export default function App() {
                         >
                           <div>
                             <p className="text-xs text-slate-500">{group.label}</p>
-                            <h4 className="text-xl font-bold text-navy-900 mt-1">{exam.label}</h4>
+                            <h4 className="text-xl font-bold text-navy-900 mt-1">
+                              <a
+                                href={examHubPath}
+                                onClick={(e) => handleAnchor(e, examHubPath)}
+                                className="hover:underline underline-offset-4"
+                              >
+                                {exam.label}
+                              </a>
+                            </h4>
                             <p className="text-sm text-slate-600 mt-0.5 leading-snug">
                               {exam.fullName}
                             </p>
 
                             <ul className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
                               {exam.children.map((child) => (
-                                <li key={child.path} className="flex items-baseline justify-between gap-2">
+                                <li
+                                  key={child.path}
+                                  className="flex items-baseline justify-between gap-2"
+                                >
                                   <a
                                     href={child.path}
                                     onClick={(e) => handleAnchor(e, child.path)}
@@ -321,6 +422,142 @@ export default function App() {
                 ))}
               </div>
             </section>
+          </div>
+        )}
+
+        {/* Exam Type Hub Pages (/upsc, /state-psc, /ssc-bank-up) */}
+        {activeTypeGroup && (
+          <div className="max-w-[1160px] mx-auto px-6 py-10 sm:py-12 space-y-8">
+            <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-1.5">
+              <a
+                href="/"
+                onClick={(e) => handleAnchor(e, '/')}
+                className="hover:text-navy-900 hover:underline underline-offset-2"
+              >
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-navy-900">{activeTypeGroup.label}</span>
+            </nav>
+
+            <div className="border-b border-slate-200 pb-6">
+              <p className="text-xs font-semibold text-accent-amber">Exam Type Directory</p>
+              <h1 className="mt-1.5 text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
+                {activeTypeGroup.label} Syllabus
+              </h1>
+              <p className="text-sm text-slate-600 mt-2">
+                Select an exam below to view its stage-wise Hindi and English syllabus.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {activeTypeGroup.items.map((exam) => {
+                const examHubPath = getExamHubPath(exam.id);
+                return (
+                  <article
+                    key={exam.id}
+                    className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <h2 className="text-xl font-bold text-navy-900">
+                        <a
+                          href={examHubPath}
+                          onClick={(e) => handleAnchor(e, examHubPath)}
+                          className="hover:underline underline-offset-4"
+                        >
+                          {exam.label}
+                        </a>
+                      </h2>
+                      <p className="text-sm text-slate-600 mt-1">{exam.fullName}</p>
+                      <ul className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+                        {exam.children.map((child) => (
+                          <li key={child.path} className="flex items-baseline justify-between gap-2">
+                            <a
+                              href={child.path}
+                              onClick={(e) => handleAnchor(e, child.path)}
+                              className="font-medium text-navy-700 hover:underline underline-offset-2"
+                            >
+                              {child.label}
+                            </a>
+                            <span className="text-slate-500">{child.subtitle || child.labelHi}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-100">
+                      <a
+                        href={exam.children[0].path}
+                        onClick={(e) => handleAnchor(e, exam.children[0].path)}
+                        className="inline-flex items-center justify-center w-full px-4 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
+                      >
+                        View Syllabus
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Exam Name Hub Pages (/upsc/cse, /state-psc/uppsc, etc.) */}
+        {activeExamHub && activeExamParentGroup && (
+          <div className="max-w-[1040px] mx-auto px-6 py-10 sm:py-12 space-y-8">
+            <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <a
+                href="/"
+                onClick={(e) => handleAnchor(e, '/')}
+                className="hover:text-navy-900 hover:underline underline-offset-2"
+              >
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <a
+                href={getGroupPath(activeExamParentGroup.id)}
+                onClick={(e) => handleAnchor(e, getGroupPath(activeExamParentGroup.id))}
+                className="hover:text-navy-900 hover:underline underline-offset-2"
+              >
+                {activeExamParentGroup.label}
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-navy-900">{activeExamHub.label}</span>
+            </nav>
+
+            <div className="border-b border-slate-200 pb-6">
+              <p className="text-xs font-semibold text-accent-amber">
+                {activeExamParentGroup.label} · {activeExamHub.label}
+              </p>
+              <h1 className="mt-1.5 text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">
+                {activeExamHub.label} Syllabus
+              </h1>
+              <p className="text-base text-slate-600 mt-1">{activeExamHub.fullName}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {activeExamHub.children.map((child) => (
+                <div
+                  key={child.path}
+                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <h2 className="text-2xl font-bold text-navy-900">{child.label}</h2>
+                    <p className="text-sm text-slate-600 mt-0.5">{child.labelHi}</p>
+                    {child.subtitle && (
+                      <p className="text-xs text-slate-500 mt-3">{child.subtitle}</p>
+                    )}
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100">
+                    <a
+                      href={child.path}
+                      onClick={(e) => handleAnchor(e, child.path)}
+                      className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
+                    >
+                      View {child.label} Syllabus
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -435,21 +672,21 @@ export default function App() {
               ·
             </span>
             <a
-              href="/upsc/cse/prelims"
-              onClick={(e) => handleAnchor(e, '/upsc/cse/prelims')}
+              href="/upsc"
+              onClick={(e) => handleAnchor(e, '/upsc')}
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
-              Prelims
+              UPSC
             </a>
             <span className="mx-1 text-slate-300" aria-hidden="true">
               ·
             </span>
             <a
-              href="/upsc/cse/mains"
-              onClick={(e) => handleAnchor(e, '/upsc/cse/mains')}
+              href="/state-psc"
+              onClick={(e) => handleAnchor(e, '/state-psc')}
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
-              Mains
+              State PSC
             </a>
             <span className="mx-1 text-slate-300" aria-hidden="true">
               ·

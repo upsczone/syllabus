@@ -55,6 +55,7 @@ export interface ResourceItem {
   bestFor: string;
 }
 
+export const SITE_URL = 'https://syllabus.upsczone.in';
 export const OFFICIAL_PDF_URL = 'https://upsczone.in/dashboard';
 export const UPSCZONE_URL = 'https://upsczone.in';
 export const UPSCZONE_DISPLAY = 'upsczone.in';

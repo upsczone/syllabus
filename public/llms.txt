@@ -1,31 +1,39 @@
 # Syllabus by UPSC ZONE AI
 
-> Bilingual (Hindi and English) syllabus directory for 14 major Indian competitive exams: UPSC CSE, EPFO, CDS, NDA, UPPSC, UKPSC, MPPSC, BPSC, RAS, SSC CGL, SSC CHSL, Banking (IBPS/SBI), UPSSSC PET, and UP Police SI (UPSI).
+> Official bilingual (Hindi and English) syllabus directory hosted at https://syllabus.upsczone.in covering 14 major Indian competitive exams: UPSC CSE, EPFO, CDS, NDA, UPPSC, UKPSC, MPPSC, BPSC, RAS, SSC CGL, SSC CHSL, Banking (IBPS/SBI), UPSSSC PET, and UP Police SI (UPSI).
+
+## Exam Type Hubs
+- [UPSC Exams](https://syllabus.upsczone.in/upsc) — CSE, EPFO, CDS, NDA
+- [State PSC Exams](https://syllabus.upsczone.in/state-psc) — UPPSC, UKPSC, MPPSC, BPSC, RAS
+- [SSC, Banking & UP Exams](https://syllabus.upsczone.in/ssc-bank-up) — SSC CGL, SSC CHSL, BANK, UP PET, UPSI
 
 ## UPSC Exams
-- [UPSC CSE Prelims](https://upsczone.in/upsc/cse/prelims) — GS Paper 1 (200 marks) & CSAT Paper 2 (33% qualifying)
-- [UPSC CSE Mains](https://upsczone.in/upsc/cse/mains) — Essay, GS 1–4, Optional 1–2, Qualifying Languages (2025 total merit)
-- [UPSC EPFO EO/AO](https://upsczone.in/upsc/epfo/eo-ao) — 300-mark Recruitment Test + Interview
-- [UPSC EPFO APFC](https://upsczone.in/upsc/epfo/apfc) — 300-mark Recruitment Test + Interview
-- [UPSC CDS Written](https://upsczone.in/upsc/cds/written) — English, GK, and Elementary Mathematics
-- [UPSC CDS SSB](https://upsczone.in/upsc/cds/ssb) — 5-day Stage I & II SSB process
-- [UPSC NDA Mathematics](https://upsczone.in/upsc/nda/mathematics) — 120 Qs, 300 marks
-- [UPSC NDA GAT](https://upsczone.in/upsc/nda/gat) — English & GK, 600 marks + 900 SSB
+- [UPSC CSE](https://syllabus.upsczone.in/upsc/cse) — [Prelims](https://syllabus.upsczone.in/upsc/cse/prelims) | [Mains](https://syllabus.upsczone.in/upsc/cse/mains)
+- [UPSC EPFO](https://syllabus.upsczone.in/upsc/epfo) — [EO/AO](https://syllabus.upsczone.in/upsc/epfo/eo-ao) | [APFC](https://syllabus.upsczone.in/upsc/epfo/apfc)
+- [UPSC CDS](https://syllabus.upsczone.in/upsc/cds) — [Written Exam](https://syllabus.upsczone.in/upsc/cds/written) | [SSB Interview](https://syllabus.upsczone.in/upsc/cds/ssb)
+- [UPSC NDA](https://syllabus.upsczone.in/upsc/nda) — [Mathematics](https://syllabus.upsczone.in/upsc/nda/mathematics) | [GAT](https://syllabus.upsczone.in/upsc/nda/gat)
 
 ## State PSC Exams
-- [UPPSC Prelims](https://upsczone.in/state-psc/uppsc/prelims) & [UPPSC Mains](https://upsczone.in/state-psc/uppsc/mains) — Includes GS 5 & 6 UP Special (1600 total)
-- [UKPSC Prelims](https://upsczone.in/state-psc/ukpsc/prelims) & [UKPSC Mains](https://upsczone.in/state-psc/ukpsc/mains) — Includes GS 5 & 6 Uttarakhand Special (1650 total)
-- [MPPSC Prelims](https://upsczone.in/state-psc/mppsc/prelims) & [MPPSC Mains](https://upsczone.in/state-psc/mppsc/mains) — 6 Mains papers + 185 Interview (1685 total)
-- [BPSC Prelims](https://upsczone.in/state-psc/bpsc/prelims) & [BPSC Mains](https://upsczone.in/state-psc/bpsc/mains) — GS 1–2, Essay + Interview (1020 merit total)
-- [RPSC RAS Prelims](https://upsczone.in/state-psc/ras/prelims) & [RPSC RAS Mains](https://upsczone.in/state-psc/ras/mains) — 4 Mains papers + Interview (900 total)
+- [UPPSC](https://syllabus.upsczone.in/state-psc/uppsc) — [Prelims](https://syllabus.upsczone.in/state-psc/uppsc/prelims) | [Mains](https://syllabus.upsczone.in/state-psc/uppsc/mains)
+- [UKPSC](https://syllabus.upsczone.in/state-psc/ukpsc) — [Prelims](https://syllabus.upsczone.in/state-psc/ukpsc/prelims) | [Mains](https://syllabus.upsczone.in/state-psc/ukpsc/mains)
+- [MPPSC](https://syllabus.upsczone.in/state-psc/mppsc) — [Prelims](https://syllabus.upsczone.in/state-psc/mppsc/prelims) | [Mains](https://syllabus.upsczone.in/state-psc/mppsc/mains)
+- [BPSC](https://syllabus.upsczone.in/state-psc/bpsc) — [Prelims](https://syllabus.upsczone.in/state-psc/bpsc/prelims) | [Mains](https://syllabus.upsczone.in/state-psc/bpsc/mains)
+- [RPSC RAS](https://syllabus.upsczone.in/state-psc/ras) — [Prelims](https://syllabus.upsczone.in/state-psc/ras/prelims) | [Mains](https://syllabus.upsczone.in/state-psc/ras/mains)
 
 ## SSC, Banking & UP Exams
-- [SSC CGL Tier 1](https://upsczone.in/ssc/cgl/tier-1) & [Tier 2](https://upsczone.in/ssc/cgl/tier-2)
-- [SSC CHSL Tier 1](https://upsczone.in/ssc/chsl/tier-1) & [Tier 2](https://upsczone.in/ssc/chsl/tier-2)
-- [Bank Prelims](https://upsczone.in/bank/prelims) & [Bank Mains](https://upsczone.in/bank/mains) (IBPS / SBI PO & Clerk)
-- [UPSSSC PET Syllabus](https://upsczone.in/up/pet/syllabus) (100 marks)
-- [UP Police SI Written Syllabus](https://upsczone.in/up/upsi/written) (400 marks)
+- [SSC CGL](https://syllabus.upsczone.in/ssc/cgl) — [Tier 1](https://syllabus.upsczone.in/ssc/cgl/tier-1) | [Tier 2](https://syllabus.upsczone.in/ssc/cgl/tier-2)
+- [SSC CHSL](https://syllabus.upsczone.in/ssc/chsl) — [Tier 1](https://syllabus.upsczone.in/ssc/chsl/tier-1) | [Tier 2](https://syllabus.upsczone.in/ssc/chsl/tier-2)
+- [Bank Exams](https://syllabus.upsczone.in/bank) — [Prelims](https://syllabus.upsczone.in/bank/prelims) | [Mains](https://syllabus.upsczone.in/bank/mains)
+- [UPSSSC PET](https://syllabus.upsczone.in/up/pet) — [Written Syllabus](https://syllabus.upsczone.in/up/pet/syllabus)
+- [UP Police SI (UPSI)](https://syllabus.upsczone.in/up/upsi) — [Written Exam](https://syllabus.upsczone.in/up/upsi/written)
 
-## Preparation Resources
+## Sitemaps
+- [Sitemap Index](https://syllabus.upsczone.in/sitemap.xml)
+- [Pages Sitemap](https://syllabus.upsczone.in/sitemap-pages.xml)
+- [Exam Types Sitemap](https://syllabus.upsczone.in/sitemap-exam-types.xml)
+- [Exams Sitemap](https://syllabus.upsczone.in/sitemap-exams.xml)
+- [Syllabus Sitemap](https://syllabus.upsczone.in/sitemap-syllabus.xml)
+
+## Preparation Resources (UPSC ZONE AI)
 - [Test series](https://upsczone.in), [Courses](https://upsczone.in), [NCERT Notes](https://upsczone.in), [AI answer Check](https://upsczone.in), [AI Mentor](https://upsczone.in)
-- [Original Syllabus PDF Dashboard](https://upsczone.in/dashboard)
+- [Open Original PDF](https://upsczone.in/dashboard)

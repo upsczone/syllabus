@@ -1,4 +1,4 @@
-# robots.txt for UPSC ZONE AI — UPSC Syllabus Analysis
+# robots.txt for Syllabus by UPSC ZONE AI (syllabus.upsczone.in)
 User-agent: *
 Allow: /
 
@@ -24,4 +24,8 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://upsczone.in/sitemap.xml
+Sitemap: https://syllabus.upsczone.in/sitemap.xml
+Sitemap: https://syllabus.upsczone.in/sitemap-pages.xml
+Sitemap: https://syllabus.upsczone.in/sitemap-exam-types.xml
+Sitemap: https://syllabus.upsczone.in/sitemap-exams.xml
+Sitemap: https://syllabus.upsczone.in/sitemap-syllabus.xml
