@@ -1,0 +1,6 @@
+{
+  "name": "UPSC Syllabus Analysis by UPSC ZONE AI",
+  "description": "Interactive bilingual (Hindi & English) UPSC Civil Services Prelims and Mains syllabus breakdown, marks analysis, score simulator, and study progress tracker by UPSC ZONE AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
