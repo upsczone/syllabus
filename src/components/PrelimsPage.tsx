@@ -8,7 +8,7 @@ import {
 interface PrelimsPageProps {
   language: LanguageMode;
   onLanguageChange: (mode: LanguageMode) => void;
-  onNavigate: (page: 'home' | 'prelims' | 'mains' | 'resources') => void;
+  onNavigate: (path: string) => void;
 }
 
 export function PrelimsPage({ language, onLanguageChange, onNavigate }: PrelimsPageProps) {
@@ -32,6 +32,26 @@ export function PrelimsPage({ language, onLanguageChange, onNavigate }: PrelimsP
 
   return (
     <div className="max-w-[1040px] mx-auto px-6 py-10 sm:py-12 space-y-10">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="hover:text-navy-900 hover:underline underline-offset-2"
+        >
+          Home
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>UPSC</span>
+        <span aria-hidden="true">/</span>
+        <span>CSE</span>
+        <span aria-hidden="true">/</span>
+        <span className="font-semibold text-navy-900">Prelims</span>
+      </nav>
+
       {/* Page Header */}
       <div className="border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -194,10 +214,10 @@ export function PrelimsPage({ language, onLanguageChange, onNavigate }: PrelimsP
         <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200 text-sm">
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href="/mains"
+              href="/upsc/cse/mains"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('mains');
+                onNavigate('/upsc/cse/mains');
               }}
               className="font-semibold text-navy-700 underline underline-offset-4 hover:text-navy-900"
             >

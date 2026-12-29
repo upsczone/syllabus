@@ -5,53 +5,57 @@ import {
   UPSCZONE_URL,
   ZONE_RESOURCES,
 } from './data/syllabusData';
+import { NAV_GROUPS } from './data/navConfig';
+import { ALL_EXAM_PAGES } from './data/allExamsData';
+import { Navbar } from './components/Navbar';
 import { PrelimsPage } from './components/PrelimsPage';
 import { MainsPage } from './components/MainsPage';
+import { GenericExamPage } from './components/GenericExamPage';
 
 const LOGO_URL = '/assets/aistudio/Picsart_26-12-04_19-46-04-285_0acdcea3.jpg';
 
-type PageRoute = 'home' | 'prelims' | 'mains' | 'resources';
-
-const ROUTE_PATHS: Record<PageRoute, string> = {
-  home: '/',
-  prelims: '/prelims',
-  mains: '/mains',
-  resources: '/resources',
+const HOME_SEO = {
+  title: 'Syllabus by UPSC ZONE AI – UPSC, State PSC, SSC & Bank',
+  description:
+    'Complete bilingual (Hindi & English) syllabus for UPSC CSE, EPFO, CDS, NDA, UPPSC, UKPSC, MPPSC, BPSC, RAS, SSC CGL, CHSL, Bank, UP PET, and UPSI.',
 };
 
-const ROUTE_SEO: Record<PageRoute, { title: string; description: string }> = {
-  home: {
-    title: 'UPSC Syllabus Analysis – Prelims & Mains | UPSC ZONE AI',
-    description:
-      'Read the complete UPSC Prelims and Mains syllabus in Hindi and English with 2025 marks structure, GS 1–4 topics, CSAT pattern, and exam rules by UPSC ZONE AI.',
-  },
-  prelims: {
-    title: 'UPSC Prelims Syllabus (GS & CSAT) – Hindi & English | UPSC ZONE AI',
-    description:
-      'Complete UPSC Prelims syllabus for Paper 1 (General Studies, 200 marks) and Paper 2 (CSAT, 33% qualifying) in Hindi and English with 1/3 negative marking rules.',
-  },
-  mains: {
-    title: 'UPSC Mains Syllabus (Essay, GS 1–4, Optional) | UPSC ZONE AI',
-    description:
-      'Official UPSC Mains syllabus in Hindi and English with 2025 marks table, Essay, GS Papers 1–4, Optional Papers 1–2, and Qualifying Language paper pattern.',
-  },
-  resources: {
-    title: 'UPSC Preparation Resources – Test series, Courses & Notes | UPSC ZONE AI',
-    description:
-      'Access Test series, Courses, NCERT Notes, AI answer Check, and AI Mentor aligned with the UPSC Prelims and Mains syllabus by UPSC ZONE AI.',
-  },
+const RESOURCES_SEO = {
+  title: 'Preparation Resources – Test series, Courses & Notes | UPSC ZONE AI',
+  description:
+    'Access Test series, Courses, NCERT Notes, AI answer Check, and AI Mentor for UPSC, State PSC, SSC, Bank, and UP exams by UPSC ZONE AI.',
 };
 
-function getRouteFromPath(): PageRoute {
-  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  if (path === '/prelims') return 'prelims';
-  if (path === '/mains') return 'mains';
-  if (path === '/resources') return 'resources';
-  return 'home';
+const CSE_PRELIMS_SEO = {
+  title: 'UPSC CSE Prelims Syllabus (GS & CSAT) | UPSC ZONE AI',
+  description:
+    'Complete UPSC Civil Services Prelims syllabus for Paper 1 (GS, 200 marks) and Paper 2 (CSAT, 33% qualifying) in Hindi and English with 1/3 negative marking rules.',
+};
+
+const CSE_MAINS_SEO = {
+  title: 'UPSC CSE Mains Syllabus (Essay, GS 1–4, Optional) | UPSC ZONE AI',
+  description:
+    'Official UPSC Mains syllabus in Hindi and English with 2025 marks table, Essay, GS Papers 1–4, Optional Papers 1–2, and Qualifying Language paper pattern.',
+};
+
+function normalizePath(raw: string): string {
+  const cleaned = raw.replace(/\/+$/, '').toLowerCase();
+  return cleaned || '/';
 }
 
-function updateDocumentMeta(route: PageRoute) {
-  const seo = ROUTE_SEO[route];
+function getSeoForPath(path: string): { title: string; description: string } {
+  if (path === '/upsc/cse/prelims' || path === '/prelims') return CSE_PRELIMS_SEO;
+  if (path === '/upsc/cse/mains' || path === '/mains') return CSE_MAINS_SEO;
+  if (path === '/resources') return RESOURCES_SEO;
+  const examData = ALL_EXAM_PAGES[path];
+  if (examData) {
+    return { title: examData.seoTitle, description: examData.seoDescription };
+  }
+  return HOME_SEO;
+}
+
+function applySeoMeta(path: string) {
+  const seo = getSeoForPath(path);
   document.title = seo.title;
 
   const setMeta = (selector: string, attr: string, value: string) => {
@@ -59,7 +63,7 @@ function updateDocumentMeta(route: PageRoute) {
     if (el) el.setAttribute(attr, value);
   };
 
-  const canonicalUrl = `${window.location.origin}${ROUTE_PATHS[route]}`;
+  const canonicalUrl = `${window.location.origin}${path}`;
   setMeta('meta[name="description"]', 'content', seo.description);
   setMeta('meta[property="og:title"]', 'content', seo.title);
   setMeta('meta[property="og:description"]', 'content', seo.description);
@@ -69,112 +73,78 @@ function updateDocumentMeta(route: PageRoute) {
   setMeta('link[rel="canonical"]', 'href', canonicalUrl);
 }
 
+type HomeCategoryFilter = 'all' | 'upsc' | 'state-psc' | 'other';
+
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>(() => getRouteFromPath());
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
   const [language, setLanguage] = useState<LanguageMode>('bilingual');
+  const [homeCategory, setHomeCategory] = useState<HomeCategoryFilter>('all');
 
   useEffect(() => {
-    updateDocumentMeta(route);
-  }, [route]);
+    applySeoMeta(currentPath);
+  }, [currentPath]);
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(getRouteFromPath());
+      setCurrentPath(normalizePath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = (page: PageRoute) => {
-    const targetPath = ROUTE_PATHS[page];
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+  const navigate = (path: string) => {
+    const normalized = normalizePath(path);
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, '', normalized);
     }
-    setRoute(page);
+    setCurrentPath(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageRoute) => {
+  const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    navigate(page);
+    navigate(path);
   };
+
+  const isCsePrelims = currentPath === '/upsc/cse/prelims' || currentPath === '/prelims';
+  const isCseMains = currentPath === '/upsc/cse/mains' || currentPath === '/mains';
+  const isResources = currentPath === '/resources';
+  const genericExam = ALL_EXAM_PAGES[currentPath];
+  const isHome = !isCsePrelims && !isCseMains && !isResources && !genericExam;
+
+  const visibleGroups =
+    homeCategory === 'all'
+      ? NAV_GROUPS
+      : NAV_GROUPS.filter((g) => g.id === homeCategory);
+
+  const totalExamCount = NAV_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
-      {/* Clean 3-zone Top Bar — clean URLs without # and inline text links only */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
-        <div className="max-w-[1140px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          <a
-            href="/"
-            onClick={(e) => handleLinkClick(e, 'home')}
-            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-navy-900 whitespace-nowrap shrink-0"
-          >
-            <img
-              src={LOGO_URL}
-              alt="UPSC ZONE AI Logo"
-              referrerPolicy="no-referrer"
-              className="h-10 w-auto object-contain mix-blend-multiply shrink-0"
-            />
-            <span>UPSC ZONE AI</span>
-          </a>
-
-          <nav
-            aria-label="Main navigation"
-            className="flex items-center gap-5 sm:gap-7 text-sm font-medium text-slate-600 overflow-x-auto"
-          >
-            {(
-              [
-                { id: 'home', label: 'Home' },
-                { id: 'prelims', label: 'Prelims Syllabus' },
-                { id: 'mains', label: 'Mains Syllabus' },
-                { id: 'resources', label: 'Resources' },
-              ] as const
-            ).map((item) => (
-              <a
-                key={item.id}
-                href={ROUTE_PATHS[item.id]}
-                onClick={(e) => handleLinkClick(e, item.id)}
-                className={`whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 ${
-                  route === item.id
-                    ? 'text-navy-900 border-navy-700 font-semibold'
-                    : 'border-transparent hover:text-slate-900'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href={UPSCZONE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-block px-4 py-2 text-xs font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors whitespace-nowrap shrink-0"
-          >
-            Test series
-          </a>
-        </div>
-      </header>
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
 
       <main className="flex-1">
-        {route === 'home' && (
-          <div className="max-w-[1140px] mx-auto px-6 py-12 sm:py-16 space-y-14">
+        {isHome && (
+          <div className="max-w-[1160px] mx-auto px-6 py-12 sm:py-16 space-y-14">
             {/* Hero */}
-            <section className="space-y-5 max-w-3xl">
+            <section className="max-w-3xl space-y-4">
               <p className="text-xs font-semibold text-accent-amber">
-                Civil Services Examination · Hindi &amp; English Syllabus
+                Hindi &amp; English · {totalExamCount} Government Exam Syllabi
               </p>
-              <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-navy-900 text-balance">
-                UPSC Syllabus Analysis by UPSC ZONE AI
+              <h1 className="text-[clamp(2.1rem,4vw,3.35rem)] font-bold leading-[1.12] tracking-tight text-navy-900 text-balance">
+                Syllabus by UPSC ZONE AI
               </h1>
               <p className="text-base text-slate-600 leading-relaxed">
-                Complete, cleanly organized syllabus for UPSC Prelims and Mains in Hindi and
-                English. Select a stage below to read the exact paper-wise syllabus list.
+                Clean, accurate, paper-wise syllabus directory for UPSC, State PSCs, SSC, Banking,
+                and UP examinations in both Hindi and English. Choose any exam below to open its
+                complete syllabus page.
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                अपनी तैयारी के लिए{' '}
+              <p className="text-sm text-slate-700 leading-relaxed pt-1">
+                Prepare with{' '}
                 <a
                   href={UPSCZONE_URL}
                   target="_blank"
@@ -209,8 +179,8 @@ export default function App() {
                   className="text-navy-700 font-semibold underline underline-offset-4 hover:text-navy-900"
                 >
                   AI answer Check
-                </a>{' '}
-                और{' '}
+                </a>
+                , and{' '}
                 <a
                   href={UPSCZONE_URL}
                   target="_blank"
@@ -218,91 +188,108 @@ export default function App() {
                   className="text-navy-700 font-semibold underline underline-offset-4 hover:text-navy-900"
                 >
                   AI Mentor
-                </a>{' '}
-                उपलब्ध हैं।
+                </a>
+                .
               </p>
             </section>
 
-            {/* Two Separate Syllabus Pages Entry */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">Stage 1 · 400 Marks</p>
-                  <h2 className="text-2xl font-bold text-navy-900 mt-2">Prelims Syllabus</h2>
-                  <p className="text-sm text-slate-600 mt-0.5">प्रारंभिक परीक्षा पाठ्यक्रम</p>
-                  <ul className="mt-5 space-y-2 text-sm text-slate-700">
-                    <li>Paper 1: General Studies — 200 Marks (100 Qs)</li>
-                    <li>Paper 2: CSAT — 200 Marks (80 Qs, 33% Qualifying)</li>
-                    <li>Negative marking: 1/3 (except CSAT decision-making)</li>
-                  </ul>
-                </div>
-                <div className="mt-7 pt-5 border-t border-slate-100">
-                  <a
-                    href="/prelims"
-                    onClick={(e) => handleLinkClick(e, 'prelims')}
-                    className="inline-block px-5 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
-                  >
-                    Open Prelims Syllabus
-                  </a>
+            {/* Category Filter Bar */}
+            <section className="space-y-10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <h2 className="text-xl font-bold text-navy-900">All Exam Syllabi</h2>
+
+                <div
+                  className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start sm:self-auto"
+                  role="tablist"
+                  aria-label="Filter exams by category"
+                >
+                  {(
+                    [
+                      { id: 'all', label: `All Exams (${totalExamCount})` },
+                      { id: 'upsc', label: 'UPSC (4)' },
+                      { id: 'state-psc', label: 'State PSC (5)' },
+                      { id: 'other', label: 'SSC, Bank & UP (5)' },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={homeCategory === tab.id}
+                      onClick={() => setHomeCategory(tab.id)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        homeCategory === tab.id
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">
-                    Stage 2 · 1750 Written + 275 Interview = 2025 Marks
-                  </p>
-                  <h2 className="text-2xl font-bold text-navy-900 mt-2">Mains Syllabus</h2>
-                  <p className="text-sm text-slate-600 mt-0.5">मुख्य परीक्षा पाठ्यक्रम</p>
-                  <ul className="mt-5 space-y-2 text-sm text-slate-700">
-                    <li>Essay (250) + GS Papers 1, 2, 3 &amp; 4 (1000)</li>
-                    <li>Optional Subject Paper 1 &amp; 2 (500)</li>
-                    <li>Qualifying English &amp; Indian Language (300 each, 25%)</li>
-                  </ul>
+              {/* Grouped Exam Cards */}
+              {visibleGroups.map((group) => (
+                <div key={group.id} className="space-y-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-lg font-bold text-navy-900">{group.label}</h3>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">
+                      {group.items.length} exams
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {group.items.map((exam) => {
+                      const primaryChild = exam.children[0];
+                      return (
+                        <article
+                          key={exam.id}
+                          className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors"
+                        >
+                          <div>
+                            <p className="text-xs text-slate-500">{group.label}</p>
+                            <h4 className="text-xl font-bold text-navy-900 mt-1">{exam.label}</h4>
+                            <p className="text-sm text-slate-600 mt-0.5 leading-snug">
+                              {exam.fullName}
+                            </p>
+
+                            <ul className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+                              {exam.children.map((child) => (
+                                <li key={child.path} className="flex items-baseline justify-between gap-2">
+                                  <a
+                                    href={child.path}
+                                    onClick={(e) => handleAnchor(e, child.path)}
+                                    className="font-medium text-navy-700 hover:underline underline-offset-2"
+                                  >
+                                    {child.label}
+                                  </a>
+                                  <span className="text-slate-500 text-right truncate">
+                                    {child.subtitle || child.labelHi}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="mt-6 pt-4 border-t border-slate-100">
+                            <a
+                              href={primaryChild.path}
+                              onClick={(e) => handleAnchor(e, primaryChild.path)}
+                              className="inline-flex items-center justify-center w-full px-4 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
+                            >
+                              View Syllabus
+                            </a>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="mt-7 pt-5 border-t border-slate-100">
-                  <a
-                    href="/mains"
-                    onClick={(e) => handleLinkClick(e, 'mains')}
-                    className="inline-block px-5 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
-                  >
-                    Open Mains Syllabus
-                  </a>
-                </div>
-              </div>
+              ))}
             </section>
 
-            {/* Key Figures Strip */}
-            <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-6 border-t border-slate-200">
-              <div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">
-                  2025
-                </div>
-                <div className="text-sm font-medium text-slate-700 mt-1">Total Merit Marks</div>
-              </div>
-              <div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">
-                  1750
-                </div>
-                <div className="text-sm font-medium text-slate-700 mt-1">Mains Written Marks</div>
-              </div>
-              <div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">
-                  275
-                </div>
-                <div className="text-sm font-medium text-slate-700 mt-1">Personality Test</div>
-              </div>
-              <div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-navy-900 tabular-nums">
-                  400
-                </div>
-                <div className="text-sm font-medium text-slate-700 mt-1">
-                  Prelims (GS + CSAT)
-                </div>
-              </div>
-            </section>
-
-            {/* Clean Inline Text Resources Section (no separate domain column, no icons) */}
+            {/* Clean Inline Resources Strip */}
             <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-semibold text-navy-900">
@@ -317,9 +304,9 @@ export default function App() {
                   Open Original PDF
                 </a>
               </div>
-              <div className="divide-y divide-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-slate-100">
                 {ZONE_RESOURCES.map((item) => (
-                  <div key={item.id} className="px-6 py-4">
+                  <div key={item.id} className="bg-white px-6 py-4">
                     <a
                       href={item.url}
                       target="_blank"
@@ -337,7 +324,7 @@ export default function App() {
           </div>
         )}
 
-        {route === 'prelims' && (
+        {isCsePrelims && (
           <PrelimsPage
             language={language}
             onLanguageChange={setLanguage}
@@ -345,7 +332,7 @@ export default function App() {
           />
         )}
 
-        {route === 'mains' && (
+        {isCseMains && (
           <MainsPage
             language={language}
             onLanguageChange={setLanguage}
@@ -353,8 +340,29 @@ export default function App() {
           />
         )}
 
-        {route === 'resources' && (
+        {genericExam && (
+          <GenericExamPage
+            exam={genericExam}
+            language={language}
+            onLanguageChange={setLanguage}
+            onNavigate={navigate}
+          />
+        )}
+
+        {isResources && (
           <div className="max-w-[1040px] mx-auto px-6 py-10 sm:py-12 space-y-8">
+            <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-1.5">
+              <a
+                href="/"
+                onClick={(e) => handleAnchor(e, '/')}
+                className="hover:text-navy-900 hover:underline underline-offset-2"
+              >
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-navy-900">Resources</span>
+            </nav>
+
             <div className="border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-accent-amber">UPSC ZONE AI</p>
@@ -407,7 +415,7 @@ export default function App() {
 
       {/* Clean Footer — text itself is linked, no separate raw URL, no icons */}
       <footer className="bg-white border-t border-slate-200">
-        <div className="max-w-[1140px] mx-auto px-6 py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-600">
+        <div className="max-w-[1160px] mx-auto px-6 py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-600">
           <div className="flex items-center gap-2.5 flex-wrap">
             <a
               href={UPSCZONE_URL}
@@ -423,27 +431,27 @@ export default function App() {
               />
               <span>UPSC ZONE AI</span>
             </a>
-            <span className="mx-2 text-slate-300" aria-hidden="true">
+            <span className="mx-1 text-slate-300" aria-hidden="true">
               ·
             </span>
             <a
-              href="/prelims"
-              onClick={(e) => handleLinkClick(e, 'prelims')}
+              href="/upsc/cse/prelims"
+              onClick={(e) => handleAnchor(e, '/upsc/cse/prelims')}
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
-              Prelims Syllabus
+              Prelims
             </a>
-            <span className="mx-2 text-slate-300" aria-hidden="true">
+            <span className="mx-1 text-slate-300" aria-hidden="true">
               ·
             </span>
             <a
-              href="/mains"
-              onClick={(e) => handleLinkClick(e, 'mains')}
+              href="/upsc/cse/mains"
+              onClick={(e) => handleAnchor(e, '/upsc/cse/mains')}
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
-              Mains Syllabus
+              Mains
             </a>
-            <span className="mx-2 text-slate-300" aria-hidden="true">
+            <span className="mx-1 text-slate-300" aria-hidden="true">
               ·
             </span>
             <a
