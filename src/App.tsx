@@ -12,6 +12,7 @@ import { Navbar } from './components/Navbar';
 import { PrelimsPage } from './components/PrelimsPage';
 import { MainsPage } from './components/MainsPage';
 import { GenericExamPage } from './components/GenericExamPage';
+import { AboutUsPage } from './components/AboutUsPage';
 
 const LOGO_URL = '/assets/aistudio/Picsart_26-12-04_19-46-04-285_0acdcea3.jpg';
 
@@ -50,6 +51,12 @@ const RESOURCES_SEO = {
     'Access Test series, Courses, NCERT Notes, AI answer Check, and AI Mentor for UPSC, State PSC, SSC, Bank, and UP exams by UPSC ZONE AI.',
 };
 
+const ABOUT_SEO = {
+  title: "India's No. 1 AI Personal Mentor Platform | UPSC ZONE AI",
+  description:
+    'Discover UPSC ZONE AI — India’s No. 1 AI Personal Mentor Platform offering Test series, GS & NCERT courses, E-Books, AI Planner, and AI Chat Analysis.',
+};
+
 const CSE_PRELIMS_SEO = {
   title: 'UPSC CSE Prelims Syllabus (GS & CSAT) | UPSC ZONE AI',
   description:
@@ -82,6 +89,7 @@ function getSeoForPath(path: string): { title: string; description: string } {
   if (path === '/upsc/cse/prelims' || path === '/prelims') return CSE_PRELIMS_SEO;
   if (path === '/upsc/cse/mains' || path === '/mains') return CSE_MAINS_SEO;
   if (path === '/resources') return RESOURCES_SEO;
+  if (path === '/about-us') return ABOUT_SEO;
 
   const groupId = EXAM_TYPE_PATHS[path];
   if (groupId) {
@@ -176,6 +184,7 @@ export default function App() {
   const isCsePrelims = currentPath === '/upsc/cse/prelims' || currentPath === '/prelims';
   const isCseMains = currentPath === '/upsc/cse/mains' || currentPath === '/mains';
   const isResources = currentPath === '/resources';
+  const isAboutUs = currentPath === '/about-us';
   const genericExam = ALL_EXAM_PAGES[currentPath];
   const activeTypeGroupId = EXAM_TYPE_PATHS[currentPath];
   const activeTypeGroup: NavMainGroup | undefined = activeTypeGroupId
@@ -193,6 +202,7 @@ export default function App() {
     !isCsePrelims &&
     !isCseMains &&
     !isResources &&
+    !isAboutUs &&
     !genericExam &&
     !activeTypeGroup &&
     !activeExamHub;
@@ -272,6 +282,23 @@ export default function App() {
                 </a>
                 .
               </p>
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://upsczone.in/apps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-navy-700 rounded-lg hover:bg-navy-800 transition-colors"
+                >
+                  Top No. 1 Education Platform
+                </a>
+                <a
+                  href="/about-us"
+                  onClick={(e) => handleAnchor(e, '/about-us')}
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-navy-800 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
+                >
+                  About Us
+                </a>
+              </div>
             </section>
 
             {/* Category Filter Bar */}
@@ -586,6 +613,8 @@ export default function App() {
           />
         )}
 
+        {isAboutUs && <AboutUsPage onNavigate={navigate} />}
+
         {isResources && (
           <div className="max-w-[1040px] mx-auto px-6 py-10 sm:py-12 space-y-8">
             <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-1.5">
@@ -698,6 +727,16 @@ export default function App() {
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
               Open Original PDF
+            </a>
+            <span className="mx-1 text-slate-300" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="/about-us"
+              onClick={(e) => handleAnchor(e, '/about-us')}
+              className="hover:text-navy-900 hover:underline underline-offset-4"
+            >
+              About Us
             </a>
           </div>
 

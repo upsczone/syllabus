@@ -34,6 +34,16 @@
 - [Exams Sitemap](https://syllabus.upsczone.in/sitemap-exams.xml)
 - [Syllabus Sitemap](https://syllabus.upsczone.in/sitemap-syllabus.xml)
 
+## Key Pages
+- [About Us — India's No. 1 AI Personal Mentor Platform](https://syllabus.upsczone.in/about-us)
+- [Preparation Resources](https://syllabus.upsczone.in/resources)
+
 ## Preparation Resources (UPSC ZONE AI)
-- [Test series](https://upsczone.in), [Courses](https://upsczone.in), [NCERT Notes](https://upsczone.in), [AI answer Check](https://upsczone.in), [AI Mentor](https://upsczone.in)
+- [Top No. 1 Education Platform (Apps)](https://upsczone.in/apps)
+- [Start Test Series](https://upsczone.in/test-series)
+- [Access UPSC ZONE AI Mentor](https://upsczone.in/ai-mentor)
+- [GS Courses](https://upsczone.in/gs-courses)
+- [NCERT Courses & Notes](https://upsczone.in/ncert-courses)
+- [AI Study Planner](https://upsczone.in/ai-planner)
+- [AI Chat Analysis](https://upsczone.in/ai-chat-analysis)
 - [Open Original PDF](https://upsczone.in/dashboard)

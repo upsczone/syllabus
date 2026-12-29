@@ -236,6 +236,18 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           >
             Resources
           </a>
+
+          <a
+            href="/about-us"
+            onClick={(e) => handleLinkClick(e, '/about-us')}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+              currentPath === '/about-us'
+                ? 'text-navy-900 border-navy-700 font-semibold'
+                : 'border-transparent hover:text-navy-900'
+            }`}
+          >
+            About Us
+          </a>
         </nav>
 
         {/* Zone 3: Search Icon + Primary CTA + Mobile Toggle */}
@@ -350,7 +362,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             );
           })}
 
-          <div className="border-t border-slate-100 pt-2">
+          <div className="border-t border-slate-100 pt-2 space-y-1">
             <a
               href="/resources"
               onClick={(e) => handleLinkClick(e, '/resources')}
@@ -361,6 +373,17 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               }`}
             >
               Resources
+            </a>
+            <a
+              href="/about-us"
+              onClick={(e) => handleLinkClick(e, '/about-us')}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                currentPath === '/about-us'
+                  ? 'bg-navy-50 text-navy-900 font-semibold'
+                  : 'text-slate-700'
+              }`}
+            >
+              About Us
             </a>
           </div>
         </div>
