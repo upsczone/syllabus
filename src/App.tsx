@@ -89,7 +89,7 @@ function getSeoForPath(path: string): { title: string; description: string } {
   if (path === '/upsc/cse/prelims' || path === '/prelims') return CSE_PRELIMS_SEO;
   if (path === '/upsc/cse/mains' || path === '/mains') return CSE_MAINS_SEO;
   if (path === '/resources') return RESOURCES_SEO;
-  if (path === '/about-us') return ABOUT_SEO;
+  if (path === '/indias-no-1-ai-personal-mentor-platform') return ABOUT_SEO;
 
   const groupId = EXAM_TYPE_PATHS[path];
   if (groupId) {
@@ -184,7 +184,7 @@ export default function App() {
   const isCsePrelims = currentPath === '/upsc/cse/prelims' || currentPath === '/prelims';
   const isCseMains = currentPath === '/upsc/cse/mains' || currentPath === '/mains';
   const isResources = currentPath === '/resources';
-  const isAboutUs = currentPath === '/about-us';
+  const isAboutUs = currentPath === '/indias-no-1-ai-personal-mentor-platform';
   const genericExam = ALL_EXAM_PAGES[currentPath];
   const activeTypeGroupId = EXAM_TYPE_PATHS[currentPath];
   const activeTypeGroup: NavMainGroup | undefined = activeTypeGroupId
@@ -292,8 +292,8 @@ export default function App() {
                   Top No. 1 Education Platform
                 </a>
                 <a
-                  href="/about-us"
-                  onClick={(e) => handleAnchor(e, '/about-us')}
+                  href="/indias-no-1-ai-personal-mentor-platform"
+                  onClick={(e) => handleAnchor(e, '/indias-no-1-ai-personal-mentor-platform')}
                   className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-navy-800 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
                 >
                   About Us
@@ -732,8 +732,8 @@ export default function App() {
               ·
             </span>
             <a
-              href="/about-us"
-              onClick={(e) => handleAnchor(e, '/about-us')}
+              href="/indias-no-1-ai-personal-mentor-platform"
+              onClick={(e) => handleAnchor(e, '/indias-no-1-ai-personal-mentor-platform')}
               className="hover:text-navy-900 hover:underline underline-offset-4"
             >
               About Us

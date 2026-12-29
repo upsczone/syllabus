@@ -238,10 +238,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </a>
 
           <a
-            href="/about-us"
-            onClick={(e) => handleLinkClick(e, '/about-us')}
+            href="/indias-no-1-ai-personal-mentor-platform"
+            onClick={(e) => handleLinkClick(e, '/indias-no-1-ai-personal-mentor-platform')}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
-              currentPath === '/about-us'
+              currentPath === '/indias-no-1-ai-personal-mentor-platform'
                 ? 'text-navy-900 border-navy-700 font-semibold'
                 : 'border-transparent hover:text-navy-900'
             }`}
@@ -375,10 +375,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               Resources
             </a>
             <a
-              href="/about-us"
-              onClick={(e) => handleLinkClick(e, '/about-us')}
+              href="/indias-no-1-ai-personal-mentor-platform"
+              onClick={(e) => handleLinkClick(e, '/indias-no-1-ai-personal-mentor-platform')}
               className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                currentPath === '/about-us'
+                currentPath === '/indias-no-1-ai-personal-mentor-platform'
                   ? 'bg-navy-50 text-navy-900 font-semibold'
                   : 'text-slate-700'
               }`}
